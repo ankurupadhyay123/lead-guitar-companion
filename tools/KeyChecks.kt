@@ -3,11 +3,8 @@ package org.guitarcompanion
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.pow
-import kotlin.math.sin
-import kotlin.math.sqrt
 import kotlin.random.Random
 
 /**
@@ -20,6 +17,7 @@ private class Case(val group: String, val name: String, val key: KeyFinder.Key?,
                    val changed: Boolean = false)
 
 private const val RATE = GuitarAudio.SAMPLE_RATE
+private const val FRESH_SEED = 8000
 
 fun main(args: Array<String>) {
     val assets = File(args[0])
@@ -57,6 +55,19 @@ fun main(args: Array<String>) {
         val joined = first.copyOf(RATE * 15) + second.copyOf(RATE * 15)
         cases += Case("key change", "${key.name} then ${up.name}", null, features(toApp(joined)), changed = true)
     }
+    for (tonic in 0 until 12) for (major in listOf(true, false)) {
+        val key = KeyFinder.Key(tonic, major)
+        val random = Random(seed + FRESH_SEED + tonic * 2 + if (major) 1 else 0)
+        val kinds = listOf("new songs, usual chords" to if (major) FRESH_USUAL_MAJOR else FRESH_USUAL_MINOR,
+            "new songs, other chords" to if (major) FRESH_OTHER_MAJOR else FRESH_OTHER_MINOR)
+        for ((kind, progressions) in kinds) {
+            val dry = freshSong(bank, key, progressions.random(random), random)
+            cases += Case(kind, key.name, key, features(toApp(dry)))
+            cases += Case("$kind, small speaker and noise", key.name, key,
+                features(toApp(room(dry, random), cents = random.nextInt(-25, 26))))
+        }
+        cases += Case("new songs, one melody line", key.name, key, features(toApp(freshSong(bank, key, emptyList(), random))))
+    }
     for (song in EarSongCatalog.songs) {
         val tonic = melodyKeys[song.piece.title] ?: continue
         val out = FloatArray(RATE * (song.piece.lengthMs + 500) / 1000)
@@ -85,18 +96,20 @@ fun main(args: Array<String>) {
     }
     report(cases, KeyFinder.Tuning(), verbose = true)
     check(KeyFinder.find(model.features(ShortArray(16000 * 10) { Random(it).nextInt(-60, 60).toShort() })) == null) { "Noise read as a song" }
-    val scored = cases.filter { it.group.startsWith("usual chords") }
-    val right = scored.count { KeyFinder.find(it.features)?.key?.tonic == it.key!!.tonic }
-    val offered = scored.count { case -> KeyFinder.find(case.features)?.let { case.key!!.tonic in listOf(it.key.tonic, it.other.tonic) } == true }
-    println("First choice right in $right of ${scored.size} songs (goal 90%: ${if (right >= scored.size * 0.9) "met" else "missed"}). " +
-        "Home note among the two choices in $offered")
-    // Four equal chords in a loop fit two keys, so these guard what has been reached rather than claim the goal.
-    check(right >= scored.size * 0.75) { "First choice right in only $right of ${scored.size}" }
-    check(offered >= scored.size * 0.85) { "Home note offered in only $offered of ${scored.size}" }
+    // Songs made in two ways, both with chords that settle the key. The same four chords in "other chords" can fit two
+    // keys, so those are reported above but not counted.
+    for (kind in listOf("usual chords", "new songs, usual chords")) {
+        val scored = cases.filter { it.group.startsWith(kind) }
+        val right = scored.count { KeyFinder.find(it.features)?.key?.tonic == it.key!!.tonic }
+        val offered = scored.count { case -> KeyFinder.find(case.features)?.let { case.key!!.tonic in listOf(it.key.tonic, it.other.tonic) } == true }
+        println("$kind: first choice right in $right of ${scored.size} songs, home note among the two choices in $offered")
+        check(right >= scored.size * 0.9) { "First choice right in only $right of ${scored.size}" }
+        check(offered >= scored.size * 0.95) { "Home note offered in only $offered of ${scored.size}" }
+    }
     println("Key checks passed")
 }
 
-private val melodyKeys = mapOf("Amazing Grace" to "C major", "Auld Lang Syne" to "C major", "Beethoven's Fifth Symphony" to "C minor",
+internal val melodyKeys = mapOf("Amazing Grace" to "C major", "Auld Lang Syne" to "C major", "Beethoven's Fifth Symphony" to "C minor",
     "Brahms' Lullaby" to "C major", "Deck the Halls" to "C major", "Frère Jacques" to "C major", "Für Elise" to "A minor",
     "Greensleeves" to "A minor", "Happy Birthday to You" to "C major", "Hot Cross Buns" to "C major", "Jingle Bells" to "C major",
     "London Bridge Is Falling Down" to "C major", "Mary Had a Little Lamb" to "C major", "Minuet in G" to "G major",
@@ -174,61 +187,7 @@ private fun report(cases: List<Case>, tuning: KeyFinder.Tuning, verbose: Boolean
     println()
 }
 
-/** Thirty seconds of guitar: bass, strummed chords and a wandering tune, or the tune alone. */
-private fun song(bank: GuitarAudio.SampleBank, key: KeyFinder.Key, progression: List<Int>, random: Random, band: Boolean): FloatArray {
-    val out = FloatArray(RATE * 31)
-    val steps = if (key.major) listOf(0, 2, 4, 5, 7, 9, 11) else listOf(0, 2, 3, 5, 7, 8, 10)
-    val beat = random.nextInt(450, 700)
-    // The phone starts listening anywhere in a song.
-    val firstBar = random.nextInt(4)
-    var degree = listOf(0, 2, 4).random(random)
-    var time = 0
-    while (time < 29_000) {
-        val bar = time / (beat * 4)
-        val chord = if (band) progression[(bar + firstBar) % progression.size] else null
-        if (chord != null && time % (beat * 4) == 0) {
-            val root = key.tonic + chord
-            val minorChord = if (key.major) chord in listOf(2, 4, 9) else chord in listOf(0, 5, 7)
-            bank.mix(out, Note(40 + Math.floorMod(root - 4, 12), time, beat * 4), .5f)
-            for (hit in 0 until 4) for ((index, third) in listOf(0, if (minorChord) 3 else 4, 7, 12).withIndex()) {
-                bank.mix(out, Note(50 + Math.floorMod(root - 2, 12) + third, time + hit * beat + index * 9, beat), .22f)
-            }
-        }
-        // Tunes come to rest on the home note: over the home chord as the loop comes round, or every four bars when alone.
-        val phraseEnd = if (chord == null) time / beat % 16 >= 14
-            else (bar + firstBar) % progression.size == 0 && time % (beat * 4) == 0 && random.nextDouble() < .75
-        if (phraseEnd) degree = 0
-        else if (chord != null && time % (beat * 2) == 0 && random.nextDouble() < .6) {
-            degree = steps.indices.filter { Math.floorMod(steps[it] - chord, 12) in listOf(0, 3, 4, 7) }.random(random)
-        } else if (chord == null && time % (beat * 2) == 0 && random.nextDouble() < .5) degree = listOf(0, 0, 2, 4).random(random)
-        else degree = Math.floorMod(degree + listOf(-2, -1, -1, 1, 1, 2).random(random), 7)
-        val length = if (phraseEnd) beat * 2 else if (random.nextBoolean()) beat else beat / 2 * 2
-        bank.mix(out, Note(60 + Math.floorMod(key.tonic, 12) + steps[degree], time, length), .5f)
-        time += length
-    }
-    return out
-}
-
-/** A small speaker loses the bass; add room noise and a short echo. */
-private fun room(samples: FloatArray, random: Random): FloatArray {
-    val out = FloatArray(samples.size)
-    var low = 0.0
-    var low2 = 0.0
-    val alpha = 1 - kotlin.math.exp(-2 * PI * 220 / RATE)
-    for (i in samples.indices) {
-        low += alpha * (samples[i] - low)
-        val high = samples[i] - low
-        low2 += alpha * (high - low2)
-        out[i] = (high - low2).toFloat()
-    }
-    for (i in out.indices) if (i >= RATE / 20) out[i] += out[i - RATE / 20] * .3f
-    val level = sqrt(out.sumOf { (it * it).toDouble() } / out.size)
-    val source = java.util.Random(random.nextLong())
-    for (i in out.indices) out[i] += (source.nextGaussian() * level * 10.0.pow(-15 / 20.0)).toFloat()
-    return out
-}
-
-private fun toApp(samples: FloatArray, cents: Int = 0): ShortArray {
+internal fun toApp(samples: FloatArray, cents: Int = 0): ShortArray {
     val step = RATE.toDouble() / MelodyAnalysis.SAMPLE_RATE * 2.0.pow(cents / 1200.0)
     val peak = samples.maxOf { abs(it) }.coerceAtLeast(1e-6f)
     return ShortArray(((samples.size - 2) / step).toInt()) {
@@ -238,7 +197,7 @@ private fun toApp(samples: FloatArray, cents: Int = 0): ShortArray {
     }
 }
 
-private fun readWave(file: File): ShortArray {
+internal fun readWave(file: File): ShortArray {
     val buffer = ByteBuffer.wrap(file.readBytes()).order(ByteOrder.LITTLE_ENDIAN)
     val channels = buffer.getShort(22).toInt()
     val rate = buffer.getInt(24)

@@ -13,7 +13,7 @@ import kotlin.random.Random
 
 /**
  * Desktop checks for live note listening. Pass the app's assets folder as the first argument.
- * Optional second argument: a folder of 16 kHz mono WAV speech (work/speech-checks/make_speech.py makes one).
+ * Optional second and later arguments: folders of 16 kHz mono WAV speech (work/speech-checks/make_speech.py makes one).
  * Exits with an error when a gate fails.
  */
 fun main(args: Array<String>) {
@@ -30,7 +30,8 @@ fun main(args: Array<String>) {
     signalChecks("SwiftF0", swift, bank)
     signalChecks("YIN", YinTracker(), bank)
     phraseStream(swift, bank)
-    voiceChecks(swift, bank, args.getOrNull(1)?.let(::File))
+    fastPhrases(swift, bank)
+    voiceChecks(swift, bank, args.drop(1).map(::File))
     println("All listening checks passed")
 }
 
@@ -145,8 +146,8 @@ private fun pluckSignal(bank: GuitarAudio.SampleBank?, pitch: Int, noise: Double
     return ShortArray(wet.size) { i -> ((wet[i] + random.nextDouble(-noise, noise)) * 32767).roundToInt().coerceIn(-32768, 32767).toShort() }
 }
 
-private fun detect(signal: ShortArray, windowMs: Int = 350): List<Pluck> {
-    val detector = PluckDetector(windowMs)
+private fun detect(signal: ShortArray, windowMs: Int = 350, phrase: Boolean = false): List<Pluck> {
+    val detector = PluckDetector(windowMs).also { it.phrase = phrase }
     val found = mutableListOf<Pluck>()
     for (start in signal.indices step 512) {
         val block = signal.copyOfRange(start, minOf(signal.size, start + 512))
@@ -210,11 +211,92 @@ private fun phraseStream(tracker: F0Tracker, bank: GuitarAudio.SampleBank) {
         val l = pos.toInt().coerceAtMost(hi.size - 2)
         ((hi[l] + (hi[l + 1] - hi[l]) * (pos - l) + random.nextDouble(-.005, .005)) * 32767).roundToInt().coerceIn(-32768, 32767).toShort()
     }
-    val plucks = detect(signal)
+    val plucks = detect(signal, phrase = true)
     val heard = plucks.map { GuitarShape.hear(it, tracker, single = false) }.filter { it.rejected == null }
         .map { it.heard?.midi?.roundToInt() }
     check(heard == pitches) { "Phrase stream heard $heard" }
     println("Phrase stream: 8 notes at 100 BPM detected and named in order, including repeated notes")
+}
+
+/** Eight-note tunes in eighth notes. Each note stops at the next pluck, or rings on for [overlapMs] when that is on another string. */
+private fun phraseSignal(bank: GuitarAudio.SampleBank?, pitches: List<Int>, stepMs: Int, overlapMs: Int, noise: Double,
+    gain: Double, seed: Int): ShortArray {
+    val rate = MelodyAnalysis.SAMPLE_RATE
+    val random = Random(seed)
+    val length = 500 + pitches.size * stepMs + 1200
+    val out = DoubleArray(rate * length / 1000)
+    val hi = FloatArray(GuitarAudio.SAMPLE_RATE * length / 1000)
+    val strings = finger(pitches.mapIndexed { i, pitch -> Note(pitch, i * stepMs, stepMs) }).positions.map { it.string }
+    pitches.forEachIndexed { i, pitch ->
+        val at = 500 + i * stepMs + random.nextInt(-8, 9)
+        val level = gain * random.nextDouble(.75, 1.1)
+        val next = pitches.getOrNull(i + 1)
+        val ms = if (next == null) 900 else stepMs + if (strings[i + 1] == strings[i]) 0 else overlapMs
+        if (bank != null) bank.mix(hi, Note(pitch, at, ms), level.toFloat())
+        else {
+            val frequency = 440 * 2.0.pow((pitch - 69) / 12.0)
+            val start = at * rate / 1000
+            val count = ms * rate / 1000
+            for (k in 1..16) {
+                val f = k * frequency * kotlin.math.sqrt(1 + .00008 * k * k)
+                val phase = random.nextDouble(0.0, 2 * PI)
+                if (f > rate / 2.2) break
+                for (j in 0 until count) {
+                    val t = j.toDouble() / rate
+                    out[start + j] += sin(2 * PI * f * t + phase) * exp(-t * (2.0 + .9 * k)) / k * level * .5 * minOf(1.0, (count - j) / 240.0)
+                }
+            }
+            for (j in 0 until 160) out[start + j] += random.nextDouble(-.4, .4) * (1 - j / 160.0) * level * .5
+        }
+    }
+    if (bank != null) for (i in out.indices) {
+        val position = i * GuitarAudio.SAMPLE_RATE.toDouble() / rate
+        val left = position.toInt().coerceAtMost(hi.size - 2)
+        out[i] = hi[left] + (hi[left + 1] - hi[left]) * (position - left)
+    }
+    val wet = out.copyOf()
+    for (i in 1900 until wet.size) wet[i] += .25 * out[i - 800] + .12 * out[i - 1900]
+    return ShortArray(wet.size) { ((wet[it] + random.nextDouble(-noise, noise)) * 32767).roundToInt().coerceIn(-32768, 32767).toShort() }
+}
+
+/** Correct notes in quick phrases must be heard, each once and under its own name. */
+private fun fastPhrases(tracker: F0Tracker, bank: GuitarAudio.SampleBank) {
+    val tunes = listOf(listOf(64, 64, 65, 67, 67, 65, 64, 62), listOf(60, 62, 64, 65, 67, 69, 71, 72), listOf(40, 43, 45, 47, 50, 52, 55, 57),
+        listOf(52, 55, 59, 64, 59, 55, 52, 55), listOf(45, 45, 48, 50, 52, 50, 48, 45), listOf(76, 74, 72, 71, 69, 67, 65, 64),
+        listOf(57, 60, 62, 64, 67, 64, 62, 60), listOf(43, 47, 50, 55, 50, 47, 43, 50), listOf(71, 69, 71, 74, 76, 74, 71, 67))
+    var seed = 4000
+    var allHeard = 0
+    var allNotes = 0
+    var allBefore = 0
+    for (bpm in listOf(80, 100, 120, 140)) {
+        val step = 30_000 / bpm
+        var heard = 0; var before = 0; var notes = 0; var extra = 0; var quickest = 1.0
+        for (timbre in listOf(bank, null)) for (overlap in listOf(0, 120)) {
+            var part = 0; var partNotes = 0
+            for (tune in tunes) for ((noise, gain) in listOf(.003 to .5, .015 to .2)) {
+                val signal = phraseSignal(timbre, tune, step, overlap, noise, gain, seed++)
+                fun played(phrase: Boolean) = detect(signal, phrase = phrase).mapNotNull { pluck ->
+                    GuitarShape.hear(pluck, tracker, single = false).takeIf { it.rejected == null }?.heard?.let { it.midi to pluck.atSample * 1000 / MelodyAnalysis.SAMPLE_RATE } }
+                fun matched(found: List<Pair<Double, Long>>): Int {
+                    val left = found.toMutableList()
+                    return tune.withIndex().count { (i, pitch) ->
+                        left.firstOrNull { abs(it.first - pitch) <= .35 && abs(it.second + 16 - (500 + i * step)) < 75 }?.also { left.remove(it) } != null }
+                }
+                val now = played(true)
+                val right = matched(now)
+                part += right; partNotes += tune.size; extra += now.size - right
+                before += matched(played(false))
+            }
+            heard += part; notes += partNotes
+            quickest = minOf(quickest, part.toDouble() / partNotes)
+        }
+        println("  eighth notes at $bpm BPM: $heard/$notes correct notes heard (%.1f%%; worst kind of playing %.1f%%), $extra extra; with the note-by-note detector $before"
+            .format(100.0 * heard / notes, 100 * quickest))
+        check(heard >= notes * .95) { "Notes are missed at $bpm BPM" }
+        check(extra <= notes * .03) { "Extra notes at $bpm BPM" }
+        allHeard += heard; allNotes += notes; allBefore += before
+    }
+    println("Fast phrases: $allHeard/$allNotes correct notes heard (%.1f%%), with the note-by-note detector $allBefore".format(100.0 * allHeard / allNotes))
 }
 
 /** What a listening turn would do with [signal]: how many sounds it heard, and how many it would judge. */
@@ -225,7 +307,7 @@ private class Heeded(val sounds: Int, val judged: Int, val judgedBefore: Int, va
  * simply being the wrong note. [judgedBefore] applies the 0.13.1 rules, without the guitar shape.
  */
 private fun heed(signal: ShortArray, tracker: F0Tracker, single: Boolean): Heeded {
-    val plucks = detect(signal)
+    val plucks = detect(signal, phrase = !single)
     fun believed(heard: Heard, mistake: Double, interrupted: Boolean = false): Boolean = heard.steadiness >= ListeningSession.MIN_STEADINESS &&
         (abs(heard.midi - heard.midi.roundToInt()) <= .35 ||
             !interrupted && heard.confidence >= ListeningSession.MIN_MISTAKE_CONFIDENCE && heard.steadiness >= mistake)
@@ -265,7 +347,7 @@ private fun voice(pitch: Double, ms: Int, level: Double, seed: Int, glide: Doubl
 private fun syllable(at: Int, length: Int, rise: Int = 80) =
     if (at !in 0 until length) 0.0 else minOf(1.0, at / rise.toDouble(), (length - at) / 60.0)
 
-private fun voiceChecks(tracker: F0Tracker, bank: GuitarAudio.SampleBank, speech: File?) {
+private fun voiceChecks(tracker: F0Tracker, bank: GuitarAudio.SampleBank, speech: List<File>) {
     val kinds = linkedMapOf<String, List<ShortArray>>()
     val pitches = listOf(43, 47, 52, 55, 59, 62, 64, 67)
     val levels = listOf(.06, .2, .5)
@@ -283,20 +365,22 @@ private fun voiceChecks(tracker: F0Tracker, bank: GuitarAudio.SampleBank, speech
             val burst = if (t < 0) 0.0 else random.nextDouble(-1.0, 1.0) * exp(-t * (6 + seed * 6)) * l
             ((burst + random.nextDouble(-.004, .004)) * 32767).toInt().toShort() }
     } }
-    var sounds = 0; var now = 0; var before = 0
+    var sounds = 0; var now = 0; var before = 0; var phraseNow = 0
     for ((kind, signals) in kinds) {
         val results = signals.map { heed(it, tracker, single = true) }
         val judged = results.count { it.judged > 0 }
+        phraseNow += signals.sumOf { heed(it, tracker, single = false).judged }
         val old = results.count { it.judgedBefore > 0 }
         sounds += signals.size; now += judged; before += old
         println("  $kind: judged ${old}/${signals.size} before, $judged now; " + results.flatMap { it.reasons }
             .groupingBy { it.replace(Regex(" -?[0-9.]+.*"), "") }.eachCount())
     }
     println("Voice and noise: judged $before/$sounds (${"%.1f".format(100.0 * before / sounds)}%) before, " +
-        "$now/$sounds (${"%.1f".format(100.0 * now / sounds)}%) now")
+        "$now/$sounds (${"%.1f".format(100.0 * now / sounds)}%) now; while a whole phrase is expected $phraseNow")
     check(now < sounds * .05) { "Voices and noise are judged too often" }
 
-    speech?.listFiles()?.filter { it.extension == "wav" }?.sorted()?.let { files ->
+    for (folder in speech) {
+        val files = folder.listFiles()!!.filter { it.extension == "wav" }.sorted()
         val signals = files.map { file ->
             val buffer = ByteBuffer.wrap(file.readBytes()).order(ByteOrder.LITTLE_ENDIAN).position(44) as ByteBuffer
             val samples = buffer.asShortBuffer()
@@ -304,10 +388,15 @@ private fun voiceChecks(tracker: F0Tracker, bank: GuitarAudio.SampleBank, speech
         }
         val results = signals.map { heed(it, tracker, single = true) }
         val onsets = results.sumOf { it.sounds }
-        println("Speech recordings: ${files.size} clips, $onsets sounds; judged ${results.sumOf { it.judgedBefore }} sounds in " +
+        println("Speech recordings (${folder.name}): ${files.size} clips, $onsets sounds; judged ${results.sumOf { it.judgedBefore }} sounds in " +
             "${results.count { it.judgedBefore > 0 }} clips before, ${results.sumOf { it.judged }} in ${results.count { it.judged > 0 }} now")
         val phrase = signals.map { heed(it, tracker, single = false) }
-        println("  while a whole phrase is expected: ${phrase.sumOf { it.judged }} sounds in ${phrase.count { it.judged > 0 }} clips now")
+        val phraseJudged = phrase.sumOf { it.judged }
+        val phraseSounds = phrase.sumOf { it.sounds }
+        println("  while a whole phrase is expected: $phraseJudged of $phraseSounds sounds (%.1f%%) in ${phrase.count { it.judged > 0 }} clips now"
+            .format(100.0 * phraseJudged / phraseSounds))
+        // Also measured against the single-note count, which the phrase detector does not inflate.
+        check(phraseJudged < onsets * .03) { "Recorded speech counts as notes of a phrase too often" }
         check(results.sumOf { it.judged } < onsets * .05) { "Recorded speech is judged too often" }
     }
 

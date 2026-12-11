@@ -88,6 +88,7 @@ internal class LiveMicrophone(
                     resetRequested = false
                     detector.reset()
                 }
+                detector.phrase = !single
                 for (pluck in detector.push(block, read)) {
                     if (!armedFlag) break
                     val hearing = runCatching { GuitarShape.hear(pluck, tracker, single) }

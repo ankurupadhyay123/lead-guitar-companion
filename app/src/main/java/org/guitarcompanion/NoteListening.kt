@@ -1,9 +1,14 @@
 package org.guitarcompanion
 
+import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.ln
 import kotlin.math.log10
 import kotlin.math.log2
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
 /** One pitch estimate per 16 ms hop (256 samples at 16 kHz). */
 internal data class F0Frame(val hz: Double, val confidence: Double)
@@ -29,6 +34,13 @@ internal class Pluck(val samples: ShortArray, val atSample: Long, val peakDb: Do
  * or earlier when the next pluck starts.
  */
 internal class PluckDetector(windowMs: Int = 350, private val minimumDb: Double = -52.0) {
+    /**
+     * Set while a phrase is expected. The next note then often starts while the last string still rings, so the sound
+     * barely gets louder; new tones appearing in the spectrum count as a pluck too.
+     */
+    @Volatile var phrase = false
+    private val flux = NewTones()
+    private val recentFlux = ArrayDeque<Double>()
     private val window = MelodyAnalysis.SAMPLE_RATE * windowMs / 1000
     private val history = ShortArray(MelodyAnalysis.SAMPLE_RATE * 2)
     private var total = 0L
@@ -47,6 +59,7 @@ internal class PluckDetector(windowMs: Int = 350, private val minimumDb: Double 
 
     fun reset() {
         total = 0; hopFill = 0; hopPower = 0.0; hopClipped = 0
+        flux.reset(); recentFlux.clear()
         recent.clear(); hopsSinceOnset = Int.MAX_VALUE / 2
         captureStart = -1; capturePeak = -120.0; captureClipped = 0; noiseDb = -120.0
     }
@@ -77,7 +90,9 @@ internal class PluckDetector(windowMs: Int = 350, private val minimumDb: Double 
             capturePeak = maxOf(capturePeak, db)
             captureClipped += hopClipped
         }
-        val onset = db >= minimumDb && db - floor >= RISE_DB && db - previous >= 2.0 && hopsSinceOnset >= MIN_GAP_HOPS
+        val louder = db - floor >= RISE_DB && db - previous >= 2.0
+        val newTones = phrase && newTones(db - previous)
+        val onset = db >= minimumDb && (louder || newTones) && hopsSinceOnset >= MIN_GAP_HOPS
         if (onset) {
             val start = total - HOP * 2
             if (captureStart >= 0 && start - captureStart >= SHORTEST) found += emit(start)
@@ -89,6 +104,15 @@ internal class PluckDetector(windowMs: Int = 350, private val minimumDb: Double 
         recent.addLast(db)
         if (recent.size > FLOOR_HOPS) recent.removeFirst()
         noiseDb = recent.minOrNull() ?: db
+    }
+
+    private fun newTones(rise: Double): Boolean {
+        val amount = flux.next { history[Math.floorMod(total - NewTones.SIZE + it, history.size.toLong()).toInt()].toDouble() }
+        val ready = recentFlux.size == FLUX_HOPS
+        val usual = if (ready) recentFlux.sorted()[FLUX_HOPS / 2] else 0.0
+        recentFlux.addLast(amount)
+        if (recentFlux.size > FLUX_HOPS) recentFlux.removeFirst()
+        return ready && amount >= usual * FLUX_RATIO + FLUX_RISE && rise >= FLUX_LEAST_DB
     }
 
     private fun emit(end: Long): Pluck {
@@ -107,6 +131,74 @@ internal class PluckDetector(windowMs: Int = 350, private val minimumDb: Double 
         private const val RISE_DB = 8.0
         private const val FLOOR_HOPS = 6
         private const val MIN_GAP_HOPS = 5
+        private const val FLUX_HOPS = 8
+        private const val FLUX_RATIO = 1.3
+        private const val FLUX_RISE = 0.04
+        private const val FLUX_LEAST_DB = -1.0
+    }
+}
+
+/**
+ * How strongly tones appear that were not there two hops earlier. Each is compared with its neighbours as well,
+ * so a voice sliding from one pitch to the next adds little.
+ */
+private class NewTones {
+    private val before = Array(2) { DoubleArray(SIZE / 2) }
+    private var turn = 0
+    private val real = DoubleArray(SIZE)
+    private val imaginary = DoubleArray(SIZE)
+
+    fun reset() {
+        before.forEach { it.fill(0.0) }
+    }
+
+    fun next(sample: (Int) -> Double): Double {
+        for (i in 0 until SIZE) {
+            real[i] = sample(i) * (0.5 - 0.5 * cos(2 * PI * i / SIZE))
+            imaginary[i] = 0.0
+        }
+        fourier()
+        val old = before[turn]
+        val now = DoubleArray(SIZE / 2) { ln(1 + hypot(real[it], imaginary[it]) / QUIET) }
+        var sum = 0.0
+        for (bin in LOWEST_BIN..HIGHEST_BIN) sum += maxOf(0.0, now[bin] - maxOf(old[bin - 1], old[bin], old[bin + 1]))
+        before[turn] = now
+        turn = 1 - turn
+        return sum / (HIGHEST_BIN - LOWEST_BIN + 1)
+    }
+
+    private fun fourier() {
+        var j = 0
+        for (i in 1 until SIZE) {
+            var bit = SIZE shr 1
+            while (j and bit != 0) { j = j xor bit; bit = bit shr 1 }
+            j = j or bit
+            if (i < j) { val swap = real[i]; real[i] = real[j]; real[j] = swap }
+        }
+        var length = 2
+        while (length <= SIZE) {
+            for (k in 0 until length / 2) {
+                val c = cos(2 * PI * k / length)
+                val s = -sin(2 * PI * k / length)
+                var a = k
+                while (a < SIZE) {
+                    val b = a + length / 2
+                    val x = real[b] * c - imaginary[b] * s
+                    val y = real[b] * s + imaginary[b] * c
+                    real[b] = real[a] - x; imaginary[b] = imaginary[a] - y
+                    real[a] += x; imaginary[a] += y
+                    a += length
+                }
+            }
+            length *= 2
+        }
+    }
+
+    companion object {
+        const val SIZE = 512
+        private const val QUIET = 3000.0
+        private const val LOWEST_BIN = 3
+        private const val HIGHEST_BIN = 160
     }
 }
 
@@ -134,6 +226,15 @@ internal object GuitarShape {
     private const val CLEAR_CONFIDENCE = .85
     private const val MIN_RINGING = .55
     private const val MIN_FADE_DB = .5
+    // While a phrase is expected, the next note may cut this one off before its ringing and fading can be checked, so
+    // its pitch must hold stiller. Measured on test phrases: notes vary 2 cents and drift 2; speech varies 11 and drifts 21.
+    private const val PHRASE_RISE_MS = 40
+    private const val PHRASE_SPREAD_CENTS = 10.0
+    private const val PHRASE_DRIFT_CENTS = 14.0
+    private const val PHRASE_STEADINESS = .7
+    private const val PHRASE_FADE_DB = 16.0
+    /** The end of a whole window may hold the start of the next note, so only this much of it is judged. */
+    private const val PHRASE_MS = 290
     /** The note is named from about the first 220 ms, as before; the rest of the window only checks the shape. */
     private const val NOTE_FRAMES = 13
     private const val SETTLE_FRAMES = 3
@@ -143,21 +244,32 @@ internal object GuitarShape {
      * it should then ring alone for the whole window. In a phrase the next note may cut it short.
      */
     fun hear(pluck: Pluck, tracker: F0Tracker, single: Boolean): Hearing {
-        val frames = tracker.frames(pluck.samples)
+        val samples = if (single) pluck.samples
+            else pluck.samples.copyOf(minOf(pluck.samples.size, MelodyAnalysis.SAMPLE_RATE * PHRASE_MS / 1000))
+        val frames = tracker.frames(samples)
         val heard = PitchSummary.summarize(frames.take(NOTE_FRAMES)) ?: return Hearing(null, "no steady pitch")
         val interrupted = single && !pluck.whole
         if (interrupted && (heard.steadiness < CLEAR_STEADINESS || heard.confidence < CLEAR_CONFIDENCE))
             return Hearing(heard, "cut short")
-        val shape = envelope(pluck.samples)
-        if (shape.riseMs > if (interrupted) CLEAR_RISE_MS else MAX_RISE_MS) return Hearing(heard, "slow rise ${shape.riseMs} ms")
+        val shape = envelope(samples)
+        val slowest = if (interrupted) CLEAR_RISE_MS else if (single) MAX_RISE_MS else PHRASE_RISE_MS
+        if (shape.riseMs > slowest) return Hearing(heard, "slow rise ${shape.riseMs} ms")
         if (shape.reboundDb > MAX_REBOUND_DB) return Hearing(heard, "grew again %.1f dB".format(shape.reboundDb))
         val spread = pitchSpread(frames, heard.midi)
-        if (spread > MAX_SPREAD_CENTS) return Hearing(heard, "pitch moved %.0f cents".format(spread))
+        if (spread > if (single) MAX_SPREAD_CENTS else PHRASE_SPREAD_CENTS) return Hearing(heard, "pitch moved %.0f cents".format(spread))
+        if (!single) {
+            if (spread <= 0.0) return Hearing(heard, "too short to tell")
+            if (heard.steadiness < PHRASE_STEADINESS) return Hearing(heard, "unsteady")
+            val drift = abs(pitchDrift(frames, heard.midi))
+            if (drift > PHRASE_DRIFT_CENTS) return Hearing(heard, "pitch slid %.0f cents".format(drift))
+            val fade = fade(samples)
+            if (fade > PHRASE_FADE_DB) return Hearing(heard, "died away %.0f dB".format(fade))
+        }
         if (pluck.whole) {
             val later = frames.drop(SETTLE_FRAMES)
             val ringing = later.count { it.confidence >= .6 && it.hz > 0 && abs(hzToMidi(it.hz) - heard.midi) < .5 }
             if (ringing < later.size * MIN_RINGING) return Hearing(heard, "stopped ringing")
-            val fade = fade(pluck.samples)
+            val fade = fade(samples)
             if (fade < MIN_FADE_DB) return Hearing(heard, "didn't fade %.1f dB".format(fade))
         }
         return Hearing(heard, null, interrupted)
@@ -211,6 +323,13 @@ internal object GuitarShape {
             rebound = maxOf(rebound, slow - quietest)
         }
         return Envelope((high - low) * 4, rebound)
+    }
+
+    /** How far in cents the pitch went from the first half of the sound to the second. */
+    private fun pitchDrift(frames: List<F0Frame>, midi: Double): Double {
+        val near = frames.drop(2).filter { it.confidence >= .6 && it.hz > 0 }.map { hzToMidi(it.hz) }.filter { abs(it - midi) < 1.2 }
+        if (near.size < 4) return 0.0
+        return 100 * (near.takeLast(near.size / 2).average() - near.take(near.size / 2).average())
     }
 
     /** Spread of the pitch in cents around the main note; frames far from it belong to another string. */

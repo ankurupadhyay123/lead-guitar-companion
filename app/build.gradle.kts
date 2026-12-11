@@ -22,8 +22,8 @@ android {
         minSdk = 29
         targetSdk = 36
         testInstrumentationRunner = "org.guitarcompanion.CodecBenchmark"
-        versionCode = 43
-        versionName = "0.14.0"
+        versionCode = 44
+        versionName = "0.14.1"
     }
 }
 
