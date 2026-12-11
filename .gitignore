@@ -1,0 +1,40 @@
+# Gradle and Android builds
+.gradle/
+build/
+captures/
+.cxx/
+.externalNativeBuild/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Signing keys and secrets
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+signing.properties
+.env*
+
+# Editors and systems
+.idea/
+*.iml
+.DS_Store
+*.log
+
+# Python tools
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Benchmark scratch files and audio
+/tools/benchmark/**/*.wav
+/tools/benchmark/frozen/
+/tools/benchmark/scored*/
+/tools/benchmark/prepared-*/
+/tools/benchmark/preview-*/

@@ -1,0 +1,1020 @@
+{
+  "schema": 1,
+  "rate_hz": 16000,
+  "baseline": "0.4.0",
+  "apk_sha256": "db1d0ca010bec83dc0a8f746179f3ce36923576476b559bdb1b087b69781cd9e",
+  "model_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "jvm_sha256": "2a39445841072be6c7b3856310f46f62d7656952fc82b8bd79b78109f4ccb763",
+  "room": {
+    "speaker_band_hz": [
+      230,
+      4300
+    ],
+    "speaker_filter_order": 2,
+    "noise_snr_db": 18,
+    "seed": 20261113,
+    "rir_seconds": 0.3
+  },
+  "archives": {
+    "orchset_sha256": "099164e8493a87f53a4639f941287b8db5c9570eaf3886ab48772b35cb9890ea",
+    "medley_sha256": "603fa6cc6fc8d6dd0f5ffcc5bd97b8b2c74820e2498b1e44a285308e772d7910"
+  },
+  "cases": [
+    {
+      "id": "guitar-156-solo-direct",
+      "excerpt": "guitar-156-solo",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "direct",
+      "audio": "guitar-156-solo-direct.wav",
+      "sha256": "9324c6c3e17ff402b4c5e26025bea67f2c51baa93d3faaeba4f618a90192a020",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "guitar-156-solo-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "guitar-156-solo-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "guitar-156-solo-simulated",
+      "excerpt": "guitar-156-solo",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "simulated",
+      "audio": "guitar-156-solo-simulated.wav",
+      "sha256": "744cbb5b609bb8727281d0c521b903e0ebbd36191dee34280d3072d449613122",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "guitar-156-solo-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "guitar-156-solo-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "guitar-156-mixed-direct",
+      "excerpt": "guitar-156-mixed",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "direct",
+      "audio": "guitar-156-mixed-direct.wav",
+      "sha256": "61fd9c37396d1da301eb906305ee45d84949bbf86e6b229fa586f92294295dc0",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "guitar-156-mixed-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "guitar-156-mixed-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "guitar-156-mixed-simulated",
+      "excerpt": "guitar-156-mixed",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "simulated",
+      "audio": "guitar-156-mixed-simulated.wav",
+      "sha256": "1729dd655d5284d1b5edb7646600dc8d6d9b175ca301fe6e28a5561e61230cff",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "guitar-156-mixed-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "guitar-156-mixed-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "piano-156-solo-direct",
+      "excerpt": "piano-156-solo",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "direct",
+      "audio": "piano-156-solo-direct.wav",
+      "sha256": "652e7806b8693ca02fac48f685ca271a098ae5788bab8de00ab2b099d03a1f22",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "piano-156-solo-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "piano-156-solo-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "piano-156-solo-simulated",
+      "excerpt": "piano-156-solo",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "simulated",
+      "audio": "piano-156-solo-simulated.wav",
+      "sha256": "ed17752fa3bbaca99576b89c62ddc9b1bc8e5c0f2b91fe8be8df6bb8f4985e88",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "piano-156-solo-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "piano-156-solo-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "piano-156-mixed-direct",
+      "excerpt": "piano-156-mixed",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "direct",
+      "audio": "piano-156-mixed-direct.wav",
+      "sha256": "906e038348f512e03690c526390d287e5cd8b35f9a9d96e71be5927d1e1a250a",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "piano-156-mixed-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "piano-156-mixed-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "piano-156-mixed-simulated",
+      "excerpt": "piano-156-mixed",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "simulated",
+      "audio": "piano-156-mixed-simulated.wav",
+      "sha256": "a3fa0fae482ea7d59f8b0e9906644f35b260fba70517a2db49e265807016e35c",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "piano-156-mixed-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "piano-156-mixed-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "voice-156-solo-direct",
+      "excerpt": "voice-156-solo",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "direct",
+      "audio": "voice-156-solo-direct.wav",
+      "sha256": "148ac4cb601a8152cc7a25aa92ad2aac30ecf1398f2698f9577f0a5a035a3b06",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "voice-156-solo-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "voice-156-solo-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "voice-156-solo-simulated",
+      "excerpt": "voice-156-solo",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "simulated",
+      "audio": "voice-156-solo-simulated.wav",
+      "sha256": "b93b36b418180d5fec52db68629a6303371646e7cd8a234f70ac7956aa6f8795",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "voice-156-solo-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "voice-156-solo-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "voice-156-mixed-direct",
+      "excerpt": "voice-156-mixed",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "direct",
+      "audio": "voice-156-mixed-direct.wav",
+      "sha256": "3564a097cec7ea0cacb56a78d873dfbb2cf719c7974034c237ea7b187e7f67da",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "voice-156-mixed-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "voice-156-mixed-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "voice-156-mixed-simulated",
+      "excerpt": "voice-156-mixed",
+      "group": "synthetic",
+      "split": "tune",
+      "condition": "simulated",
+      "audio": "voice-156-mixed-simulated.wav",
+      "sha256": "86fd2edaf02f1fa7fb526e06b4eada112c89a375c8860c9b0fb8086ab47b1c45",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "voice-156-mixed-notes.csv",
+          "sha256": "3ebdc31c6c3a37d0821cf4e5d8331f7c1bd8bda15595104bc8ab0c386dbed181"
+        },
+        "pitch": {
+          "file": "voice-156-mixed-pitch.csv",
+          "sha256": "226c178200dbfd2e6bf107ae8ecf32a31cf0b9ec6236638e5ad26b9bf780081c"
+        }
+      },
+      "origin": "generated at 156 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "guitar-200-solo-direct",
+      "excerpt": "guitar-200-solo",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "guitar-200-solo-direct.wav",
+      "sha256": "eaa1feadbc7d1eda7c799fe3999d92bfb313507819285be4ec294e7960a352e9",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "guitar-200-solo-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "guitar-200-solo-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "guitar-200-solo-simulated",
+      "excerpt": "guitar-200-solo",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "guitar-200-solo-simulated.wav",
+      "sha256": "15ec13c558840998d1f5f19e419f3aea4d7d8daededa932fd9f99c62811956df",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "guitar-200-solo-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "guitar-200-solo-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "guitar-200-mixed-direct",
+      "excerpt": "guitar-200-mixed",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "guitar-200-mixed-direct.wav",
+      "sha256": "2114c09c3b85fdd37d5c9f9f7d4ca888dab691f621ef60abfefc304a33431d08",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "guitar-200-mixed-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "guitar-200-mixed-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "guitar-200-mixed-simulated",
+      "excerpt": "guitar-200-mixed",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "guitar-200-mixed-simulated.wav",
+      "sha256": "65f5dc4c16c872d885d3108615d490943063170ecb1db273924a03cb8e38b84f",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "guitar-200-mixed-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "guitar-200-mixed-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "piano-200-solo-direct",
+      "excerpt": "piano-200-solo",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "piano-200-solo-direct.wav",
+      "sha256": "e3521bd4321ecf921102ef4636cc999d97924713454d99dc2ce3c1840be5104a",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "piano-200-solo-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "piano-200-solo-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "piano-200-solo-simulated",
+      "excerpt": "piano-200-solo",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "piano-200-solo-simulated.wav",
+      "sha256": "3defd79bf66b7a1c928a2fd1d800c8ffaf0d2b1ef0aca63335f2e2efc8db0e79",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "piano-200-solo-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "piano-200-solo-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "piano-200-mixed-direct",
+      "excerpt": "piano-200-mixed",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "piano-200-mixed-direct.wav",
+      "sha256": "094d08f9571df8ae8f29d4b605c16db7b5d39003a88566f8b9291a0209cc5ca8",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "piano-200-mixed-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "piano-200-mixed-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "piano-200-mixed-simulated",
+      "excerpt": "piano-200-mixed",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "piano-200-mixed-simulated.wav",
+      "sha256": "c8735b2feb447e25193c292046d0a424cd3779b983be8ae9034eb1844ce2310d",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "piano-200-mixed-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "piano-200-mixed-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "voice-200-solo-direct",
+      "excerpt": "voice-200-solo",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "voice-200-solo-direct.wav",
+      "sha256": "b4b0ec7b5d512b06dbe4f87b3ecc142f98d3e0d6476c90ceb4c746f42d05b42a",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "voice-200-solo-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "voice-200-solo-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "voice-200-solo-simulated",
+      "excerpt": "voice-200-solo",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "voice-200-solo-simulated.wav",
+      "sha256": "6737d848f89810a47ca0b841b2d5ba459ca22c158d17c70ebd4443f039b21eb8",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "voice-200-solo-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "voice-200-solo-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "solo"
+    },
+    {
+      "id": "voice-200-mixed-direct",
+      "excerpt": "voice-200-mixed",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "voice-200-mixed-direct.wav",
+      "sha256": "3423d8e6339b9bf7853d0d75cd66bf40facda85093f20f532ccbaeaa2524bd7d",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "voice-200-mixed-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "voice-200-mixed-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "voice-200-mixed-simulated",
+      "excerpt": "voice-200-mixed",
+      "group": "synthetic",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "voice-200-mixed-simulated.wav",
+      "sha256": "43b79459a1a6c673219d3f5d16f9ae8b06d868953052574628774f3fbcec3fb1",
+      "duration_ms": 3000,
+      "reference": {
+        "notes": {
+          "file": "voice-200-mixed-notes.csv",
+          "sha256": "a9157df800fbd1ee0c313020ce49c894d05d74aa56fcdb5b0e981d16b8e58822"
+        },
+        "pitch": {
+          "file": "voice-200-mixed-pitch.csv",
+          "sha256": "53d2122973d75542f4c9f8712edabcc275638b00bd4d60f1de55e972448a5cfd"
+        }
+      },
+      "origin": "generated at 200 BPM",
+      "mode": "mixed"
+    },
+    {
+      "id": "00_Funk3-112-C#_solo-direct",
+      "excerpt": "00_Funk3-112-C#_solo",
+      "group": "guitar",
+      "split": "tune",
+      "condition": "direct",
+      "audio": "00_Funk3-112-C#_solo-direct.wav",
+      "sha256": "8dcd6c443fd007773ea5af967e46a299e72add34de50c0470cadafb57eed2fb6",
+      "duration_ms": 10000,
+      "reference": {
+        "notes": {
+          "file": "00_Funk3-112-C#_solo-notes.csv",
+          "sha256": "212500d9ff3ba04aa5c0999fd51a6cc85a84b56e10acac2a69583c81061f5ce2"
+        }
+      },
+      "origin": "GuitarSet 00_Funk3-112-C#_solo, 5\u201315 s; source SHA-256 42251765d19c8da0faa5f098f1a963310b149435cf21da420035eaa8e0a5e1d1, annotations 0a504b084293001c7626341e37c271df850c8aa4e4ab8e70f1814a5bd22bb817",
+      "mode": "solo"
+    },
+    {
+      "id": "00_Funk3-112-C#_solo-simulated",
+      "excerpt": "00_Funk3-112-C#_solo",
+      "group": "guitar",
+      "split": "tune",
+      "condition": "simulated",
+      "audio": "00_Funk3-112-C#_solo-simulated.wav",
+      "sha256": "65d5cc0f78ed01f5637998bc84f45dd82b5d63d22bf9ce8bf0233d321afcaeb3",
+      "duration_ms": 10000,
+      "reference": {
+        "notes": {
+          "file": "00_Funk3-112-C#_solo-notes.csv",
+          "sha256": "212500d9ff3ba04aa5c0999fd51a6cc85a84b56e10acac2a69583c81061f5ce2"
+        }
+      },
+      "origin": "GuitarSet 00_Funk3-112-C#_solo, 5\u201315 s; source SHA-256 42251765d19c8da0faa5f098f1a963310b149435cf21da420035eaa8e0a5e1d1, annotations 0a504b084293001c7626341e37c271df850c8aa4e4ab8e70f1814a5bd22bb817",
+      "mode": "solo"
+    },
+    {
+      "id": "01_SS2-107-Ab_solo-direct",
+      "excerpt": "01_SS2-107-Ab_solo",
+      "group": "guitar",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "01_SS2-107-Ab_solo-direct.wav",
+      "sha256": "7808bc2a99472b4ae09326d0add4059f07c811eb11ed8b01134e7a7285ea527d",
+      "duration_ms": 10000,
+      "reference": {
+        "notes": {
+          "file": "01_SS2-107-Ab_solo-notes.csv",
+          "sha256": "6aaf1e04d35d24774b568721a21185c0773e775577b8d727d83604954b2e2ffe"
+        }
+      },
+      "origin": "GuitarSet 01_SS2-107-Ab_solo, 5\u201315 s; source SHA-256 874905a621edb1bf38ddf76d5a865fb806b575e84874806d63f43f961bacffed, annotations 5dc2fedf14a6df96add7cb8dfd2570ba4a307c394d6044afd7497c003e1b2a04",
+      "mode": "solo"
+    },
+    {
+      "id": "01_SS2-107-Ab_solo-simulated",
+      "excerpt": "01_SS2-107-Ab_solo",
+      "group": "guitar",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "01_SS2-107-Ab_solo-simulated.wav",
+      "sha256": "cdbc5b7af094bfeb39190d619158ab2d303fcef57e7de63ab4b5751d6d1bb97f",
+      "duration_ms": 10000,
+      "reference": {
+        "notes": {
+          "file": "01_SS2-107-Ab_solo-notes.csv",
+          "sha256": "6aaf1e04d35d24774b568721a21185c0773e775577b8d727d83604954b2e2ffe"
+        }
+      },
+      "origin": "GuitarSet 01_SS2-107-Ab_solo, 5\u201315 s; source SHA-256 874905a621edb1bf38ddf76d5a865fb806b575e84874806d63f43f961bacffed, annotations 5dc2fedf14a6df96add7cb8dfd2570ba4a307c394d6044afd7497c003e1b2a04",
+      "mode": "solo"
+    },
+    {
+      "id": "02_Jazz3-137-Eb_solo-direct",
+      "excerpt": "02_Jazz3-137-Eb_solo",
+      "group": "guitar",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "02_Jazz3-137-Eb_solo-direct.wav",
+      "sha256": "bac0d7313953e65896f909104ac34e70c2ddcb5f5fa10d9cd431fb09ce1a7ac8",
+      "duration_ms": 10000,
+      "reference": {
+        "notes": {
+          "file": "02_Jazz3-137-Eb_solo-notes.csv",
+          "sha256": "d8e2a5999f1b5378dfa2f6c8f5463fb9a232b9e44cbe4892afc44089a99f2d6d"
+        }
+      },
+      "origin": "GuitarSet 02_Jazz3-137-Eb_solo, 5\u201315 s; source SHA-256 80be5dc8887231d3f4bf021b66b78b3383735406d699d2ed9f9b526251ede8df, annotations 769c74b5b9e66fe5e16e30ef3ceeb641feac95f2943fe5a2e1246594a031e159",
+      "mode": "solo"
+    },
+    {
+      "id": "02_Jazz3-137-Eb_solo-simulated",
+      "excerpt": "02_Jazz3-137-Eb_solo",
+      "group": "guitar",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "02_Jazz3-137-Eb_solo-simulated.wav",
+      "sha256": "f6d42ce2144b65af932bdcef99a0e03aa4f7add6c0528877057e5704ba8c8c88",
+      "duration_ms": 10000,
+      "reference": {
+        "notes": {
+          "file": "02_Jazz3-137-Eb_solo-notes.csv",
+          "sha256": "d8e2a5999f1b5378dfa2f6c8f5463fb9a232b9e44cbe4892afc44089a99f2d6d"
+        }
+      },
+      "origin": "GuitarSet 02_Jazz3-137-Eb_solo, 5\u201315 s; source SHA-256 80be5dc8887231d3f4bf021b66b78b3383735406d699d2ed9f9b526251ede8df, annotations 769c74b5b9e66fe5e16e30ef3ceeb641feac95f2943fe5a2e1246594a031e159",
+      "mode": "solo"
+    },
+    {
+      "id": "04_Rock2-142-D_solo-direct",
+      "excerpt": "04_Rock2-142-D_solo",
+      "group": "guitar",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "04_Rock2-142-D_solo-direct.wav",
+      "sha256": "971e9e9ceb5d2cd5c11673bb1455dca994d6eb51cf278155ee68c9c2fe0df7f4",
+      "duration_ms": 10000,
+      "reference": {
+        "notes": {
+          "file": "04_Rock2-142-D_solo-notes.csv",
+          "sha256": "fbd1983fdb13fd00cf4dfa0f046fdeac500de351b05a031165cebb88473c6ae1"
+        }
+      },
+      "origin": "GuitarSet 04_Rock2-142-D_solo, 5\u201315 s; source SHA-256 0cb70571359b36a52e5b0aa77e40e68737b4c4e9726a529a03c639890a1afea9, annotations c290545ba40d4b16d86ea83575093b22363ff6bd959af5f6b1c3cdc173e7306f",
+      "mode": "solo"
+    },
+    {
+      "id": "04_Rock2-142-D_solo-simulated",
+      "excerpt": "04_Rock2-142-D_solo",
+      "group": "guitar",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "04_Rock2-142-D_solo-simulated.wav",
+      "sha256": "ee2a2885d7da52e2fe8a3fd4c1408db09711fa629bfa3a75ef0f7a7a1580dd32",
+      "duration_ms": 10000,
+      "reference": {
+        "notes": {
+          "file": "04_Rock2-142-D_solo-notes.csv",
+          "sha256": "fbd1983fdb13fd00cf4dfa0f046fdeac500de351b05a031165cebb88473c6ae1"
+        }
+      },
+      "origin": "GuitarSet 04_Rock2-142-D_solo, 5\u201315 s; source SHA-256 0cb70571359b36a52e5b0aa77e40e68737b4c4e9726a529a03c639890a1afea9, annotations c290545ba40d4b16d86ea83575093b22363ff6bd959af5f6b1c3cdc173e7306f",
+      "mode": "solo"
+    },
+    {
+      "id": "Beethoven-S5-I-ex1-direct",
+      "excerpt": "Beethoven-S5-I-ex1",
+      "group": "instrumental",
+      "split": "tune",
+      "condition": "direct",
+      "audio": "Beethoven-S5-I-ex1-direct.wav",
+      "sha256": "8d731e3276e3cedc2a30a0ba31a739bda9671d89b2581a0772f9bb6cf1fbd09c",
+      "duration_ms": 23140,
+      "reference": {
+        "pitch": {
+          "file": "Beethoven-S5-I-ex1-pitch.csv",
+          "sha256": "86792e3f0a083822f606a80ba83cf4c7ab6ee26215878ad67257db007fa68fb5"
+        }
+      },
+      "origin": "Orchset Orchset/audio/mono/Beethoven-S5-I-ex1.wav; Orchset/GT/Beethoven-S5-I-ex1.mel; first 23.140 s",
+      "mode": "mixed"
+    },
+    {
+      "id": "Beethoven-S5-I-ex1-simulated",
+      "excerpt": "Beethoven-S5-I-ex1",
+      "group": "instrumental",
+      "split": "tune",
+      "condition": "simulated",
+      "audio": "Beethoven-S5-I-ex1-simulated.wav",
+      "sha256": "774f506d58c8a8dc63cae9bf7556fdbd549efe7fa37bd05dd583d95d2b51ffdc",
+      "duration_ms": 23140,
+      "reference": {
+        "pitch": {
+          "file": "Beethoven-S5-I-ex1-pitch.csv",
+          "sha256": "86792e3f0a083822f606a80ba83cf4c7ab6ee26215878ad67257db007fa68fb5"
+        }
+      },
+      "origin": "Orchset Orchset/audio/mono/Beethoven-S5-I-ex1.wav; Orchset/GT/Beethoven-S5-I-ex1.mel; first 23.140 s",
+      "mode": "mixed"
+    },
+    {
+      "id": "Grieg-PeerGynt-MorningMood-ex1-direct",
+      "excerpt": "Grieg-PeerGynt-MorningMood-ex1",
+      "group": "instrumental",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "Grieg-PeerGynt-MorningMood-ex1-direct.wav",
+      "sha256": "5e2558bf7a002fbc704db66384728c0a129ac89e99ed181a6221c9100ce3c858",
+      "duration_ms": 26403,
+      "reference": {
+        "pitch": {
+          "file": "Grieg-PeerGynt-MorningMood-ex1-pitch.csv",
+          "sha256": "d431bec650330f7e6f1d02609e7a885b913f6ca03af1d9c49dc32830f5584b9f"
+        }
+      },
+      "origin": "Orchset Orchset/audio/mono/Grieg-PeerGynt-MorningMood-ex1.wav; Orchset/GT/Grieg-PeerGynt-MorningMood-ex1.mel; first 26.403 s",
+      "mode": "mixed"
+    },
+    {
+      "id": "Grieg-PeerGynt-MorningMood-ex1-simulated",
+      "excerpt": "Grieg-PeerGynt-MorningMood-ex1",
+      "group": "instrumental",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "Grieg-PeerGynt-MorningMood-ex1-simulated.wav",
+      "sha256": "16fdab134d5abe901693aed38462cdc3bfe243975f45dab2dcef892b20f353e8",
+      "duration_ms": 26403,
+      "reference": {
+        "pitch": {
+          "file": "Grieg-PeerGynt-MorningMood-ex1-pitch.csv",
+          "sha256": "d431bec650330f7e6f1d02609e7a885b913f6ca03af1d9c49dc32830f5584b9f"
+        }
+      },
+      "origin": "Orchset Orchset/audio/mono/Grieg-PeerGynt-MorningMood-ex1.wav; Orchset/GT/Grieg-PeerGynt-MorningMood-ex1.mel; first 26.403 s",
+      "mode": "mixed"
+    },
+    {
+      "id": "Holst-ThePlanets-Jupiter-ex1-direct",
+      "excerpt": "Holst-ThePlanets-Jupiter-ex1",
+      "group": "instrumental",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "Holst-ThePlanets-Jupiter-ex1-direct.wav",
+      "sha256": "8a4b442871fb66403ca0f6143303874ef180159334b1269490d50c125bdb24ae",
+      "duration_ms": 30000,
+      "reference": {
+        "pitch": {
+          "file": "Holst-ThePlanets-Jupiter-ex1-pitch.csv",
+          "sha256": "7006e903206672ff034a33072a40a3a16910e1a43859ce9dab854265fda7dbea"
+        }
+      },
+      "origin": "Orchset Orchset/audio/mono/Holst-ThePlanets-Jupiter-ex1.wav; Orchset/GT/Holst-ThePlanets-Jupiter-ex1.mel; first 30.000 s",
+      "mode": "mixed"
+    },
+    {
+      "id": "Holst-ThePlanets-Jupiter-ex1-simulated",
+      "excerpt": "Holst-ThePlanets-Jupiter-ex1",
+      "group": "instrumental",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "Holst-ThePlanets-Jupiter-ex1-simulated.wav",
+      "sha256": "589da926c5134b619d767d3cfcd7a7c8a3ffa0c0ccfb17cf31587ce341017559",
+      "duration_ms": 30000,
+      "reference": {
+        "pitch": {
+          "file": "Holst-ThePlanets-Jupiter-ex1-pitch.csv",
+          "sha256": "7006e903206672ff034a33072a40a3a16910e1a43859ce9dab854265fda7dbea"
+        }
+      },
+      "origin": "Orchset Orchset/audio/mono/Holst-ThePlanets-Jupiter-ex1.wav; Orchset/GT/Holst-ThePlanets-Jupiter-ex1.mel; first 30.000 s",
+      "mode": "mixed"
+    },
+    {
+      "id": "Ravel-Bolero-ex1-direct",
+      "excerpt": "Ravel-Bolero-ex1",
+      "group": "instrumental",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "Ravel-Bolero-ex1-direct.wav",
+      "sha256": "185dc8edc4de9b4cd30261fc2a7d697f16340d220364006ffdd56dcac84115ab",
+      "duration_ms": 20013,
+      "reference": {
+        "pitch": {
+          "file": "Ravel-Bolero-ex1-pitch.csv",
+          "sha256": "14195cde40b8726b9d4dcff85846af2468ca580f7e2e7e33522a4d115e8a4bc3"
+        }
+      },
+      "origin": "Orchset Orchset/audio/mono/Ravel-Bolero-ex1.wav; Orchset/GT/Ravel-Bolero-ex1.mel; first 20.013 s",
+      "mode": "mixed"
+    },
+    {
+      "id": "Ravel-Bolero-ex1-simulated",
+      "excerpt": "Ravel-Bolero-ex1",
+      "group": "instrumental",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "Ravel-Bolero-ex1-simulated.wav",
+      "sha256": "bb63229e1d8bec529c7b85ea36ddef687bb7fca36447e7ed03e945d9774df523",
+      "duration_ms": 20013,
+      "reference": {
+        "pitch": {
+          "file": "Ravel-Bolero-ex1-pitch.csv",
+          "sha256": "14195cde40b8726b9d4dcff85846af2468ca580f7e2e7e33522a4d115e8a4bc3"
+        }
+      },
+      "origin": "Orchset Orchset/audio/mono/Ravel-Bolero-ex1.wav; Orchset/GT/Ravel-Bolero-ex1.mel; first 20.013 s",
+      "mode": "mixed"
+    },
+    {
+      "id": "LizNelson_Rainfall-direct",
+      "excerpt": "LizNelson_Rainfall",
+      "group": "vocal",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "LizNelson_Rainfall-direct.wav",
+      "sha256": "9fa09475734fe47cdafe59b76b08ba98c18a38306cbc7123cdec2611236be90e",
+      "duration_ms": 20000,
+      "reference": {
+        "pitch": {
+          "file": "LizNelson_Rainfall-pitch.csv",
+          "sha256": "8d469b7092880d46570099f011ea841899bbafde7efe8435b9903d7c19694a93"
+        }
+      },
+      "origin": "MedleyDB sample LizNelson_Rainfall, 0\u201320 s",
+      "mode": "mixed"
+    },
+    {
+      "id": "LizNelson_Rainfall-simulated",
+      "excerpt": "LizNelson_Rainfall",
+      "group": "vocal",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "LizNelson_Rainfall-simulated.wav",
+      "sha256": "c454d03b769a2597570aa58a8a8e956080eb7ea1d64f72c1a8fe31a244303350",
+      "duration_ms": 20000,
+      "reference": {
+        "pitch": {
+          "file": "LizNelson_Rainfall-pitch.csv",
+          "sha256": "8d469b7092880d46570099f011ea841899bbafde7efe8435b9903d7c19694a93"
+        }
+      },
+      "origin": "MedleyDB sample LizNelson_Rainfall, 0\u201320 s",
+      "mode": "mixed"
+    },
+    {
+      "id": "Ani_1_01-direct",
+      "excerpt": "Ani_1_01",
+      "group": "vocal",
+      "split": "tune",
+      "condition": "direct",
+      "audio": "Ani_1_01-direct.wav",
+      "sha256": "a19f6746bdf3032508e056fbe874d70b4b28b51995d5333e3c28aad7a9f516cb",
+      "duration_ms": 8800,
+      "reference": {
+        "pitch": {
+          "file": "Ani_1_01-pitch.csv",
+          "sha256": "6fe672b7f098bbd78b4c85c44f1e4d80c504bcf511b19e1042b1e0630b25eac4"
+        }
+      },
+      "origin": "MIR-1K Ani_1_01, first 8.800 s; source SHA-256 c765fad88ac03eeec43c90977204bbb92dd45a37197a41b49964d31433346ddd, annotations 25a789b14cdc0c35d58ba58ae38ddcf80f9e46e98e8c7887587091b77b582545",
+      "mode": "mixed"
+    },
+    {
+      "id": "Ani_1_01-simulated",
+      "excerpt": "Ani_1_01",
+      "group": "vocal",
+      "split": "tune",
+      "condition": "simulated",
+      "audio": "Ani_1_01-simulated.wav",
+      "sha256": "7ad808506df5422d369705e2a5d6dd7ca9ebe3942155a06f21d35088201ae1dc",
+      "duration_ms": 8800,
+      "reference": {
+        "pitch": {
+          "file": "Ani_1_01-pitch.csv",
+          "sha256": "6fe672b7f098bbd78b4c85c44f1e4d80c504bcf511b19e1042b1e0630b25eac4"
+        }
+      },
+      "origin": "MIR-1K Ani_1_01, first 8.800 s; source SHA-256 c765fad88ac03eeec43c90977204bbb92dd45a37197a41b49964d31433346ddd, annotations 25a789b14cdc0c35d58ba58ae38ddcf80f9e46e98e8c7887587091b77b582545",
+      "mode": "mixed"
+    },
+    {
+      "id": "Kenshin_1_01-direct",
+      "excerpt": "Kenshin_1_01",
+      "group": "vocal",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "Kenshin_1_01-direct.wav",
+      "sha256": "60b6d01d2d363911b02dd9b7f5d1f8ca9327b20a9c063dc23ddd4aebe2f472b4",
+      "duration_ms": 7200,
+      "reference": {
+        "pitch": {
+          "file": "Kenshin_1_01-pitch.csv",
+          "sha256": "f9a7561ecfae380693902c534120f92efa65f58a6d8f24c7b709f54003520ee7"
+        }
+      },
+      "origin": "MIR-1K Kenshin_1_01, first 7.200 s; source SHA-256 441f2c464eff4aacdf879ce37e44fd4f88e36faa409a7ee8dc09546a76b9b08c, annotations af20cfa4a6b723ecb777eea8835c2b53971919c91c33739f91830cf635e76739",
+      "mode": "mixed"
+    },
+    {
+      "id": "Kenshin_1_01-simulated",
+      "excerpt": "Kenshin_1_01",
+      "group": "vocal",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "Kenshin_1_01-simulated.wav",
+      "sha256": "31dd5dc5404667acc4fce2baf9b478f8175da75700268fc8749cd0fa0ee4215b",
+      "duration_ms": 7200,
+      "reference": {
+        "pitch": {
+          "file": "Kenshin_1_01-pitch.csv",
+          "sha256": "f9a7561ecfae380693902c534120f92efa65f58a6d8f24c7b709f54003520ee7"
+        }
+      },
+      "origin": "MIR-1K Kenshin_1_01, first 7.200 s; source SHA-256 441f2c464eff4aacdf879ce37e44fd4f88e36faa409a7ee8dc09546a76b9b08c, annotations af20cfa4a6b723ecb777eea8835c2b53971919c91c33739f91830cf635e76739",
+      "mode": "mixed"
+    },
+    {
+      "id": "amy_10_01-direct",
+      "excerpt": "amy_10_01",
+      "group": "vocal",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "amy_10_01-direct.wav",
+      "sha256": "d72b1c4df000210d9cf8076b3f06c0b1e7a721beb57cb48bdaad9ade73bd446e",
+      "duration_ms": 8768,
+      "reference": {
+        "pitch": {
+          "file": "amy_10_01-pitch.csv",
+          "sha256": "dc23d7a6f499d212c933f7d049a58fc41cf37c41d8354eb1a4b3545d6e053640"
+        }
+      },
+      "origin": "MIR-1K amy_10_01, first 8.768 s; source SHA-256 36dedbb3543d072fe97d1949fa14c227c2eea199c64f8f3cb5fbfc19d5695511, annotations e213704e3ee395e0847f8fa85d875e3d6a0462ab51b6570c4f387c1973aac850",
+      "mode": "mixed"
+    },
+    {
+      "id": "amy_10_01-simulated",
+      "excerpt": "amy_10_01",
+      "group": "vocal",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "amy_10_01-simulated.wav",
+      "sha256": "3c0713ce99eb3019809dba6c70251b621b65f5f1a1edda475cd2b1eadcc49138",
+      "duration_ms": 8768,
+      "reference": {
+        "pitch": {
+          "file": "amy_10_01-pitch.csv",
+          "sha256": "dc23d7a6f499d212c933f7d049a58fc41cf37c41d8354eb1a4b3545d6e053640"
+        }
+      },
+      "origin": "MIR-1K amy_10_01, first 8.768 s; source SHA-256 36dedbb3543d072fe97d1949fa14c227c2eea199c64f8f3cb5fbfc19d5695511, annotations e213704e3ee395e0847f8fa85d875e3d6a0462ab51b6570c4f387c1973aac850",
+      "mode": "mixed"
+    },
+    {
+      "id": "ariel_1_01-direct",
+      "excerpt": "ariel_1_01",
+      "group": "vocal",
+      "split": "held-out",
+      "condition": "direct",
+      "audio": "ariel_1_01-direct.wav",
+      "sha256": "d37cfd76aa8ee6379cf2806758b68df052f7ebaf34884073ec88bdf066442767",
+      "duration_ms": 9216,
+      "reference": {
+        "pitch": {
+          "file": "ariel_1_01-pitch.csv",
+          "sha256": "dfbd33ee74f70709920c479fa0c319ea0f1e83f7f9e6b722cd323f3deb741a36"
+        }
+      },
+      "origin": "MIR-1K ariel_1_01, first 9.216 s; source SHA-256 a14ed064db7d5fd9ea742d0db29c7aafb4e60d9afbf1ec0e7aab92cd4c317613, annotations 6a1cadaff2df566d28606ede6c3351e60f67c707b226e7abcdd703b0c1c8002e",
+      "mode": "mixed"
+    },
+    {
+      "id": "ariel_1_01-simulated",
+      "excerpt": "ariel_1_01",
+      "group": "vocal",
+      "split": "held-out",
+      "condition": "simulated",
+      "audio": "ariel_1_01-simulated.wav",
+      "sha256": "7fc05dd7a0b2d25275e1df52caeaea1e8c25fc10658d3268722985639116dfb4",
+      "duration_ms": 9216,
+      "reference": {
+        "pitch": {
+          "file": "ariel_1_01-pitch.csv",
+          "sha256": "dfbd33ee74f70709920c479fa0c319ea0f1e83f7f9e6b722cd323f3deb741a36"
+        }
+      },
+      "origin": "MIR-1K ariel_1_01, first 9.216 s; source SHA-256 a14ed064db7d5fd9ea742d0db29c7aafb4e60d9afbf1ec0e7aab92cd4c317613, annotations 6a1cadaff2df566d28606ede6c3351e60f67c707b226e7abcdd703b0c1c8002e",
+      "mode": "mixed"
+    }
+  ]
+}
